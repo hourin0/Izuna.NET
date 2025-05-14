@@ -6,5 +6,10 @@ public class Field {
     {
         this.name = name;
     }
+
+    public override int GetHashCode()
+    {
+        return name.GetHashCode();
+    }
 };
 
