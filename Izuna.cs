@@ -1,19 +1,19 @@
 namespace Hourin.Izuna;
 public class Izuna {
-    int AddField(Field f)
+    public int AddField(Field f)
     {
         int hash = f.GetHashCode();
         _fields[hash] = f;
         return hash;
     }
 
-    Izuna AddRecord(Record r)
+    public Izuna AddRecord(Record r)
     {
         _records.Add(r);
         return this;
     }
 
-    HashSet<Record> Select()
+    public HashSet<Record> Select()
     {
         return _records;
     }
