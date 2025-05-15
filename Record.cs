@@ -1,8 +1,9 @@
 namespace Hourin.Izuna;
 public class Record {
-    void Set(int field, object data)
+    Record Set(int field, object data)
     {
         _data[field] = data;
+        return this;
     }
 
     object Get(int field)
