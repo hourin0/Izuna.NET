@@ -9,6 +9,19 @@ public class Izuna {
         return f;
     }
 
+    public Field FindField(string name)
+        => _fields.Values.FirstOrDefault(f => f.name == name)
+        ?? throw new ArgumentOutOfRangeException();
+
+    public Field FindField(int hash)
+        => _fields.TryGetValue(hash, out var f)
+        ? f
+        : throw new ArgumentOutOfRangeException();
+
+    public bool FieldPresent(int hash) => _fields.ContainsKey(hash);
+
+    public bool FieldPresent(Field t) => FieldPresent(t.GetHashCode());
+
     public Izuna AddRecord(Record r)
     {
         _records.Add(r);
