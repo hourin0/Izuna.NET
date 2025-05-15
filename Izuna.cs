@@ -56,8 +56,9 @@ public class Izuna {
         if (_pk == null)
             throw new ArgumentNullException();
 
-        if (_records.TryGetValue(value.GetHashCode(), out var _))
-            _records.Remove((int)value);
+        int hash = value.GetHashCode();
+        if (_records.TryGetValue(hash, out var _))
+            _records.Remove(hash);
     }
 
     public IEnumerable<Record> Select(FilterOpt cond)
