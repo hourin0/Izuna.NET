@@ -57,6 +57,29 @@ public class Izuna {
         return this;
     }
 
+    public Izuna AddFrom<T>(T r)
+    {
+        Record record = new();
+
+        // This probably will never happen, but I gotta silence
+        // the compiler somehow.
+        if (r == null)
+            return this;
+
+        var props = r.GetType().GetProperties();
+        foreach (var prop in props) {
+            var name = prop.Name;
+            var value = prop.GetValue(r);
+
+            if (value == null)
+                throw new ArgumentNullException();
+
+            record.Set(FindField(name), value);
+        }
+
+        return AddRecord(record);
+    }
+
     public Record? TryFindByPk(object value)
     {
         if (_pk == null)
