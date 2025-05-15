@@ -1,29 +1,16 @@
 namespace Hourin.Izuna;
 public class Field {
-    public enum Type {
-        Int,
-        Boolean,
-        String,
-    };
-
     public string name {get; private set;}
-    public Type type {get; private set;}
+    public FieldType type {get; private set;}
 
-    public Field(string name, Type type)
+    public Field(string name, DataType type)
     {
         this.name = name;
-        this.type = type;
+        this.type = new FieldType(type);
     }
 
     public bool CompatibleWith(object data)
-    {
-        return type switch {
-            Type.Int => data is int,
-            Type.Boolean => data is bool,
-            Type.String => data is string,
-            _ => false,
-        };
-    }
+        => type.CompatibleWith(data);
 
     public override int GetHashCode()
     {
