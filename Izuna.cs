@@ -31,17 +31,25 @@ public class Izuna {
 
     public Izuna AddRecord(Record r)
     {
-        _records.Add(r);
+        int hash = r.GetHashCode();
+        if (_pk != null) {
+            var key = r.TryGet(FindField((int)_pk));
+            if (key == null)
+                throw new ArgumentNullException();
+            hash = key.GetHashCode();
+        }
+
+        _records[hash] = r;
         return this;
     }
 
     public IEnumerable<Record> Select(FilterOpt cond)
-        => _records.Where(r => cond(r));
+        => _records.Values.Where(r => cond(r));
 
-    public IEnumerable<Record> Select() => _records;
+    public IEnumerable<Record> Select() => _records.Values;
 
     private Dictionary<int, Field> _fields = new();
-    private HashSet<Record> _records = new();
+    private Dictionary<int, Record> _records = new();
     private int? _pk = null;
 };
 
