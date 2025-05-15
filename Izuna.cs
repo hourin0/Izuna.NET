@@ -43,6 +43,23 @@ public class Izuna {
         return this;
     }
 
+    public int Delete(FilterOpt cond)
+    {
+        var list = _records.Where(r => cond(r.Value)).ToList();
+        foreach (var item in list)
+            _records.Remove(item.Key);
+        return list.Count;
+    }
+
+    public void DeletePk(object value)
+    {
+        if (_pk == null)
+            throw new ArgumentNullException();
+
+        if (_records.TryGetValue(value.GetHashCode(), out var _))
+            _records.Remove((int)value);
+    }
+
     public IEnumerable<Record> Select(FilterOpt cond)
         => _records.Values.Where(r => cond(r));
 
