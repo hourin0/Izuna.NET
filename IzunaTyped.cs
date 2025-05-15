@@ -1,5 +1,7 @@
 namespace Hourin.Izuna;
 public class IzunaTyped<T> where T : new() {
+    public delegate bool FilterOpt(T t);
+
     public IzunaTyped()
     {
         _table = new();
@@ -59,12 +61,18 @@ public class IzunaTyped<T> where T : new() {
         return obj;
     }
 
-    T FindByPk(object value)
+    public int Delete(FilterOpt cond)
+        => _table.Delete(r => cond(ConvertFrom(r)));
+
+    public void DeleteByPk(object value)
+        => _table.DeleteByPk(value);
+
+    public T FindByPk(object value)
     {
         return ConvertFrom(_table.FindByPk(value));
     }
 
-    T? TryFindByPk(object value)
+    public T? TryFindByPk(object value)
     {
         Record? r = _table.TryFindByPk(value);
         return (r != null)?ConvertFrom(r):default;
