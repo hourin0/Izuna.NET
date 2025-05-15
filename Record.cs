@@ -17,6 +17,14 @@ public class Record {
             :throw new KeyNotFoundException();
     }
 
+    public override int GetHashCode()
+    {
+        return (_pk == null)
+            ?_data.GetHashCode()
+            :_data[(int)_pk].GetHashCode();
+    }
+
     private Dictionary<int, object> _data = new();
+    private int? _pk = null;
 };
 
