@@ -3,6 +3,7 @@ public class Field {
     public enum Type {
         Int,
         Boolean,
+        String,
     };
 
     public string name {get; private set;}
@@ -19,6 +20,7 @@ public class Field {
         return type switch {
             Type.Int => data is int,
             Type.Boolean => data is bool,
+            Type.String => data is string,
             _ => false,
         };
     }
