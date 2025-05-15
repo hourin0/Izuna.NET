@@ -43,6 +43,27 @@ public class Izuna {
         return this;
     }
 
+    public Record? TryFindByPk(object value)
+    {
+        if (_pk == null)
+            throw new ArgumentNullException();
+
+        int hash = value.GetHashCode();
+        _records.TryGetValue(hash, out var record);
+        return record;
+    }
+
+    public Record FindByPk(object value)
+    {
+        if (_pk == null)
+            throw new ArgumentNullException();
+
+        int hash = value.GetHashCode();
+        if (_records.TryGetValue(hash, out var record))
+            return record;
+        throw new ArgumentOutOfRangeException();
+    }
+
     public int Delete(FilterOpt cond)
     {
         var list = _records.Where(r => cond(r.Value)).ToList();
@@ -51,7 +72,7 @@ public class Izuna {
         return list.Count;
     }
 
-    public void DeletePk(object value)
+    public void DeleteByPk(object value)
     {
         if (_pk == null)
             throw new ArgumentNullException();
