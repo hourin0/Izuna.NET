@@ -38,6 +38,16 @@ public class FieldType {
             _ => throw new ArgumentException()
         };
 
+    public static implicit operator DataType(FieldType f)
+    {
+        return f._kind;
+    }
+
+    public static implicit operator FieldType(DataType d)
+    {
+        return new FieldType(d);
+    }
+
     private DataType _kind;
 };
 
