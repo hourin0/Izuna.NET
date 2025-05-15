@@ -1,10 +1,10 @@
 namespace Hourin.Izuna;
 public class Izuna {
-    public int AddField(Field f)
+    public Field AddField(Field f)
     {
         int hash = f.GetHashCode();
         _fields[hash] = f;
-        return hash;
+        return f;
     }
 
     public Izuna AddRecord(Record r)
