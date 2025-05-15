@@ -2,20 +2,6 @@ namespace Hourin.Izuna;
 public class Izuna {
     public delegate bool FilterOpt(Record r);
 
-    public static Izuna From<T>()
-    {
-        Izuna table = new();
-
-        var properties = typeof(T).GetProperties();
-        foreach (var property in properties) {
-            var name = property.Name;
-            var type = FieldType.FromType(property.PropertyType);
-            table.AddField(new Field(name, type));
-        }
-
-        return table;
-    }
-
     public Field AddField(Field f, bool is_primary=false)
     {
         int hash = f.GetHashCode();
@@ -55,48 +41,6 @@ public class Izuna {
 
         _records[hash] = r;
         return this;
-    }
-
-    public Izuna AddFrom<T>(T r)
-    {
-        Record record = new();
-
-        // This probably will never happen, but I gotta silence
-        // the compiler somehow.
-        if (r == null)
-            return this;
-
-        var props = r.GetType().GetProperties();
-        foreach (var prop in props) {
-            var name = prop.Name;
-            var value = prop.GetValue(r);
-
-            if (value == null)
-                throw new ArgumentNullException();
-
-            record.Set(FindField(name), value);
-        }
-
-        return AddRecord(record);
-    }
-
-    public T ConvertTo<T>(Record r) where T : new()
-    {
-        T obj = new T();
-        var props = typeof(T).GetProperties();
-
-        foreach (var prop in props) {
-            var name = prop.Name;
-            Field field = FindField(name);
-            object? value = r.Get(field);
-
-            if (value != null && prop.CanWrite)
-                prop.SetValue(obj, Convert.ChangeType(value, prop.PropertyType));
-            else
-                throw new ArgumentException();
-        }
-
-        return obj;
     }
 
     public Record? TryFindByPk(object value)

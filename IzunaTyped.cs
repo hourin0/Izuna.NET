@@ -1,0 +1,65 @@
+namespace Hourin.Izuna;
+public class IzunaTyped<T> where T : new() {
+    public IzunaTyped()
+    {
+        _table = new();
+
+        var properties = typeof(T).GetProperties();
+        foreach (var property in properties) {
+            var name = property.Name;
+            var type = FieldType.FromType(property.PropertyType);
+            _table.AddField(new Field(name, type));
+        }
+    }
+
+    public IzunaTyped<T> AddRecord(T r)
+    {
+        Record record = new();
+
+        // This probably will never happen, but I gotta silence
+        // the compiler somehow.
+        if (r == null)
+            return this;
+
+        var props = r.GetType().GetProperties();
+        foreach (var prop in props) {
+            var name = prop.Name;
+            var value = prop.GetValue(r);
+
+            if (value == null)
+                throw new ArgumentNullException();
+
+            record.Set(_table.FindField(name), value);
+        }
+
+        _table.AddRecord(record);
+        return this;
+    }
+
+    public T ConvertFrom(Record r)
+    {
+        T obj = new T();
+        var props = typeof(T).GetProperties();
+
+        foreach (var prop in props) {
+            var name = prop.Name;
+            Field field = _table.FindField(name);
+            object? value = r.Get(field);
+
+            if (value != null && prop.CanWrite)
+                prop.SetValue(obj, Convert.ChangeType(value, prop.PropertyType));
+            else
+                throw new ArgumentException();
+        }
+
+        return obj;
+    }
+
+    public IEnumerable<T> Select()
+    {
+        return _table.Select().Select(r => ConvertFrom(r));
+    }
+
+    private Izuna _table;
+}
+
