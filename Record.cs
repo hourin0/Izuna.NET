@@ -17,6 +17,13 @@ public class Record {
             :throw new KeyNotFoundException();
     }
 
+    public object? TryGet(Field field)
+    {
+        return _data.TryGetValue(field, out var value)
+            ?value
+            :null;
+    }
+
     public override int GetHashCode()
     {
         return (_pk == null)
