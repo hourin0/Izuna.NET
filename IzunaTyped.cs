@@ -59,6 +59,17 @@ public class IzunaTyped<T> where T : new() {
         return obj;
     }
 
+    T FindByPk(object value)
+    {
+        return ConvertFrom(_table.FindByPk(value));
+    }
+
+    T? TryFindByPk(object value)
+    {
+        Record? r = _table.TryFindByPk(value);
+        return (r != null)?ConvertFrom(r):default;
+    }
+
     public IEnumerable<T> Select()
     {
         return _table.Select()
