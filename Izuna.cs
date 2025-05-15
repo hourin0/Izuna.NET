@@ -25,9 +25,11 @@ public class Izuna {
         ?f
         :throw new ArgumentOutOfRangeException();
 
-    public bool FieldPresent(int hash) => _fields.ContainsKey(hash);
+    public bool FieldPresent(int hash)
+        => _fields.ContainsKey(hash);
 
-    public bool FieldPresent(Field t) => FieldPresent(t.GetHashCode());
+    public bool FieldPresent(Field t)
+        => FieldPresent(t.GetHashCode());
 
     public Izuna AddRecord(Record r)
     {

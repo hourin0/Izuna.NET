@@ -68,9 +68,7 @@ public class IzunaTyped<T> where T : new() {
         => _table.DeleteByPk(value);
 
     public T FindByPk(object value)
-    {
-        return ConvertFrom(_table.FindByPk(value));
-    }
+        => ConvertFrom(_table.FindByPk(value));
 
     public T? TryFindByPk(object value)
     {
@@ -79,16 +77,12 @@ public class IzunaTyped<T> where T : new() {
     }
 
     public IEnumerable<T> Select()
-    {
-        return _table.Select()
+        => _table.Select()
             .Select(r => ConvertFrom(r));
-    }
 
     public IEnumerable<T> Select(FilterOpt cond)
-    {
-        return _table.Select(r => cond(ConvertFrom(r)))
+        => _table.Select(r => cond(ConvertFrom(r)))
             .Select(r => ConvertFrom(r));
-    }
 
     private Izuna _table;
 }
