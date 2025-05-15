@@ -2,6 +2,20 @@ namespace Hourin.Izuna;
 public class Izuna {
     public delegate bool FilterOpt(Record r);
 
+    public static Izuna From<T>()
+    {
+        Izuna table = new();
+
+        var properties = typeof(T).GetProperties();
+        foreach (var property in properties) {
+            var name = property.Name;
+            var type = FieldType.FromType(property.PropertyType);
+            table.AddField(new Field(name, type));
+        }
+
+        return table;
+    }
+
     public Field AddField(Field f, bool is_primary=false)
     {
         int hash = f.GetHashCode();
