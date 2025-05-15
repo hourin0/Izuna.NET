@@ -46,8 +46,12 @@ public class IzunaTyped<T> where T : new() {
             Field field = _table.FindField(name);
             object? value = r.Get(field);
 
-            if (value != null && prop.CanWrite)
-                prop.SetValue(obj, Convert.ChangeType(value, prop.PropertyType));
+            if (value != null && prop.CanWrite) {
+                var converted = Convert.ChangeType(
+                    value,
+                    prop.PropertyType);
+                prop.SetValue(obj, converted);
+            }
             else
                 throw new ArgumentException();
         }
@@ -57,7 +61,8 @@ public class IzunaTyped<T> where T : new() {
 
     public IEnumerable<T> Select()
     {
-        return _table.Select().Select(r => ConvertFrom(r));
+        return _table.Select()
+            .Select(r => ConvertFrom(r));
     }
 
     private Izuna _table;
