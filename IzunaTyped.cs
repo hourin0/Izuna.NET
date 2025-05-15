@@ -84,6 +84,12 @@ public class IzunaTyped<T> where T : new() {
             .Select(r => ConvertFrom(r));
     }
 
+    public IEnumerable<T> Select(FilterOpt cond)
+    {
+        return _table.Select(r => cond(ConvertFrom(r)))
+            .Select(r => ConvertFrom(r));
+    }
+
     private Izuna _table;
 }
 
