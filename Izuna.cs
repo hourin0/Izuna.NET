@@ -80,6 +80,25 @@ public class Izuna {
         return AddRecord(record);
     }
 
+    public T ConvertTo<T>(Record r) where T : new()
+    {
+        T obj = new T();
+        var props = typeof(T).GetProperties();
+
+        foreach (var prop in props) {
+            var name = prop.Name;
+            Field field = FindField(name);
+            object? value = r.Get(field);
+
+            if (value != null && prop.CanWrite)
+                prop.SetValue(obj, Convert.ChangeType(value, prop.PropertyType));
+            else
+                throw new ArgumentException();
+        }
+
+        return obj;
+    }
+
     public Record? TryFindByPk(object value)
     {
         if (_pk == null)

@@ -1,4 +1,3 @@
-// TODO: think of a better name combination for these enum and class.
 namespace Hourin.Izuna;
 
 public enum DataType {
@@ -27,7 +26,6 @@ public class FieldType {
         };
 
     public static FieldType FromType(System.Type type)
-        // Why won't this let me use typeof(T)
         => type switch {
             var t when t == typeof(char) => new FieldType(DataType.Char),
             var t when t == typeof(short) => new FieldType(DataType.ShortInt),
