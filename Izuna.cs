@@ -1,5 +1,7 @@
 namespace Hourin.Izuna;
 public class Izuna {
+    public delegate bool FilterOpt(Record r);
+
     public Field AddField(Field f)
     {
         int hash = f.GetHashCode();
@@ -13,10 +15,10 @@ public class Izuna {
         return this;
     }
 
-    public HashSet<Record> Select()
-    {
-        return _records;
-    }
+    public IEnumerable<Record> Select(FilterOpt cond)
+        => _records.Where(r => cond(r));
+
+    public IEnumerable<Record> Select() => _records;
 
     private Dictionary<int, Field> _fields = new();
     private HashSet<Record> _records = new();
