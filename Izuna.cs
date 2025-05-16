@@ -55,12 +55,18 @@ public class Izuna {
     public bool FieldPresent(Field t)
         => FieldPresent(t.GetHashCode());
 
+    private bool _IsDefaultVal(object val)
+    {
+        var type = val.GetType();
+        return val.Equals(Activator.CreateInstance(type));
+    }
+
     public Izuna AddRecord(Record r)
     {
         int hash = r.GetHashCode();
         if (_pk != null) {
             var key = r.TryGet(FindField((int)_pk));
-            if (key == null)
+            if (key == null || _IsDefaultVal(key))
                 throw new ArgumentNullException();
             hash = key.GetHashCode();
         }
