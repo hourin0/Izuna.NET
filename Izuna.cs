@@ -16,6 +16,27 @@ public class Izuna {
         return f;
     }
 
+    public void PrimaryKey(string name)
+    {
+        if (_pk != null)
+            throw new ArgumentException();
+        _pk = name.GetHashCode();
+    }
+
+    public void PrimaryKey(int hash)
+    {
+        if (_pk != null)
+            throw new ArgumentException();
+        _pk = hash;
+    }
+
+    public void PrimaryKey(Field f)
+    {
+        if (_pk != null)
+            throw new ArgumentException();
+        _pk = f.GetHashCode();
+    }
+
     public Field FindField(string name)
         => _fields.Values.FirstOrDefault(f => f.name == name)
         ??throw new ArgumentOutOfRangeException();
@@ -24,6 +45,9 @@ public class Izuna {
         => _fields.TryGetValue(hash, out var f)
         ?f
         :throw new ArgumentOutOfRangeException();
+
+    public bool FieldPresent(string name)
+        => _fields.ContainsKey(name.GetHashCode());
 
     public bool FieldPresent(int hash)
         => _fields.ContainsKey(hash);
