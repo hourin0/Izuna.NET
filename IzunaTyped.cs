@@ -1,5 +1,6 @@
 using System.Linq.Expressions;
 using System.Reflection;
+using System.ComponentModel.DataAnnotations;
 
 namespace Hourin.Izuna;
 public class IzunaTyped<T> where T : new() {
@@ -9,10 +10,14 @@ public class IzunaTyped<T> where T : new() {
     {
         _table = new();
 
-        var properties = typeof(T).GetProperties();
-        foreach (var property in properties) {
-            var name = property.Name;
-            var type = FieldType.FromType(property.PropertyType);
+        var props = typeof(T).GetProperties();
+        foreach (var prop in props) {
+            var name = prop.Name;
+            var type = FieldType.FromType(prop.PropertyType);
+
+            if (prop.GetCustomAttribute<KeyAttribute>() != null)
+                _table.PrimaryKey(name);
+
             _table.AddField(new Field(name, type));
         }
     }
@@ -35,8 +40,7 @@ public class IzunaTyped<T> where T : new() {
     public IzunaTyped<T> PrimaryKey(Expression<Func<T, object>> e)
     {
         var name = _PropInfo(e).Name;
-        var field = _table.FindField(name);
-        _table.PrimaryKey(field);
+        _table.PrimaryKey(name);
         return this;
     }
 
