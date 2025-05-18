@@ -157,6 +157,34 @@ public class IzunaTyped<T> where T : new() {
         return this;
     }
 
+    public int Update(
+        IEnumerable<T> rs,
+        params (Expression<Func<T, object>> sel, object v)[] u)
+        => Update(rs, u.ToDictionary());
+
+    public int Update(
+        IEnumerable<T> rs,
+        Dictionary<Expression<Func<T, object>>, object> v)
+    {
+        int count = 0;
+        var rrs = _table._RawRecords();
+
+        foreach (var r in rs) {
+            var raw = ToRaw(r);
+            var key = _table.RecordHash(raw);
+            if (!rrs.ContainsKey(key))
+                continue;
+
+            foreach (var (sel, val) in v)
+                raw.Set(_FieldFromExpr(sel), val);
+            rrs[key] = raw;
+
+            count++;
+        }
+
+        return count;
+    }
+
     public IEnumerable<T> Records()
         => _table.Records()
             .Select(r => ConvertFrom(r));

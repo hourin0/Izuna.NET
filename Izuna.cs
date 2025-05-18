@@ -171,6 +171,9 @@ public class Izuna {
         return count;
     }
 
+    internal Dictionary<int, Record> _RawRecords() => _records;
+    internal Dictionary<int, Field> _RawFields() => _fields;
+
     public IEnumerable<Record> Records() => _records.Values;
 
     private Dictionary<int, Field> _fields = new();
