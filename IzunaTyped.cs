@@ -89,7 +89,7 @@ public class IzunaTyped<T> where T : new() {
         return obj;
     }
 
-    public Record ToRaw(T obj)
+    public Record RawRecord(T obj)
     {
         Record r = new Record();
         var props = typeof(T).GetProperties();
@@ -113,7 +113,7 @@ public class IzunaTyped<T> where T : new() {
         int count = 0;
 
         foreach (var r in rs) {
-            var raw = ToRaw(r);
+            var raw = RawRecord(r);
             if (_table.Delete(raw))
                 count++;
         }
@@ -167,7 +167,7 @@ public class IzunaTyped<T> where T : new() {
         var rrs = _table._RawRecords();
 
         foreach (var r in rs) {
-            var hash = _table.RecordHash(ToRaw(r));
+            var hash = _table.RecordHash(RawRecord(r));
             if (!rrs.ContainsKey(hash))
                 continue;
 
@@ -193,7 +193,7 @@ public class IzunaTyped<T> where T : new() {
         var rrs = _table._RawRecords();
 
         foreach (var r in rs) {
-            var hash = _table.RecordHash(ToRaw(r));
+            var hash = _table.RecordHash(RawRecord(r));
             if (!rrs.ContainsKey(hash))
                 continue;
 
