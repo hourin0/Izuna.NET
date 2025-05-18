@@ -129,12 +129,12 @@ public class IzunaTyped<T> where T : new() {
         return this;
     }
 
-    public IEnumerable<T> Select()
-        => _table.Select()
+    public IEnumerable<T> Records()
+        => _table.Records()
             .Select(r => ConvertFrom(r));
 
-    public IEnumerable<T> Select(FilterOpt cond)
-        => _table.Select(r => cond(ConvertFrom(r)))
+    public IEnumerable<T> Records(FilterOpt cond)
+        => _table.Records(r => cond(ConvertFrom(r)))
             .Select(r => ConvertFrom(r));
 
     private Izuna _table;

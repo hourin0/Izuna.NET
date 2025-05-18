@@ -155,10 +155,10 @@ public class Izuna {
         return count;
     }
 
-    public IEnumerable<Record> Select(FilterOpt cond)
+    public IEnumerable<Record> Records(FilterOpt cond)
         => _records.Values.Where(r => cond(r));
 
-    public IEnumerable<Record> Select() => _records.Values;
+    public IEnumerable<Record> Records() => _records.Values;
 
     private Dictionary<int, Field> _fields = new();
     private Dictionary<int, Record> _records = new();
