@@ -142,20 +142,18 @@ public class IzunaTyped<T> where T : new() {
     }
 
     public IzunaTyped<T> UpdatePk(
-        object key,
-        Expression<Func<T, object>> prop, object val)
-    {
-        var field = _FieldFromExpr(prop);
-        _table.UpdatePk(key, (field, val));
-        return this;
-    }
+        object pk,
+        params (Expression<Func<T, object>> sel, object v)[] u)
+        => UpdatePk(pk, u.ToDictionary());
 
-    public IzunaTyped<T> UpdatePkMult(
+    public IzunaTyped<T> UpdatePk(
         object key,
         Dictionary<Expression<Func<T, object>>, object> v)
     {
-        foreach (var (field, value) in v)
-            UpdatePk(key, field, value);
+        foreach (var (sel, val) in v) {
+            var field = _FieldFromExpr(sel);
+            _table.UpdatePk(key, (field, val));
+        }
         return this;
     }
 

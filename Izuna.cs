@@ -138,7 +138,7 @@ public class Izuna {
     }
 
     public Izuna UpdatePk(object key, params (Field f, object v)[] u)
-        => UpdatePk(u.ToDictionary());
+        => UpdatePk(key, u.ToDictionary());
 
     public Izuna UpdatePk(object key, Dictionary<Field, object> v)
     {
