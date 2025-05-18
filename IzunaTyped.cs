@@ -191,5 +191,5 @@ public class IzunaTyped<T> where T : new() {
         => _table.Records();
 
     private Izuna _table;
-}
+};
 

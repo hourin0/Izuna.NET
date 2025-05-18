@@ -162,6 +162,7 @@ public class Izuna {
         Dictionary<Field, object> v)
     {
         int count = 0;
+
         foreach (var r in rs) {
             int hash = RecordHash(r);
             if (!_records.ContainsKey(hash))
@@ -172,6 +173,7 @@ public class Izuna {
 
             count++;
         }
+
         return count;
     }
 
