@@ -126,6 +126,12 @@ public class Izuna {
     public int Update(FilterOpt cond, Field field, object data)
     {
         int count = 0;
+        foreach (var (key, r) in _records) {
+            if (!cond(r))
+                continue;
+            UpdatePk(key, field, data);
+            count++;
+        }
         return count;
     }
 
