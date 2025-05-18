@@ -113,6 +113,19 @@ public class IzunaTyped<T> where T : new() {
     public int Delete(IEnumerable<Record> rs)
         => _table.Delete(rs);
 
+    public int Delete(IEnumerable<T> rs)
+    {
+        int count = 0;
+
+        foreach (var r in rs) {
+            var raw = ToRaw(r);
+            if (_table.Delete(raw))
+                count++;
+        }
+
+        return count;
+    }
+
     public int Delete(FilterOpt cond)
         => _table.Delete(r => cond(ConvertFrom(r)));
 

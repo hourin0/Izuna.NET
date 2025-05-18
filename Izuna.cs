@@ -123,6 +123,12 @@ public class Izuna {
         return count;
     }
 
+    public bool Delete(Record r)
+    {
+        var hash = RecordHash(r);
+        return _records.Remove(hash);
+    }
+
     public int Delete(FilterOpt cond)
     {
         var list = _records.Where(r => cond(r.Value)).ToList();
