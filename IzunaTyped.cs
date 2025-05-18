@@ -146,7 +146,7 @@ public class IzunaTyped<T> where T : new() {
         Expression<Func<T, object>> prop, object val)
     {
         var field = _FieldFromExpr(prop);
-        _table.UpdatePk(key, field, val);
+        _table.UpdatePk(key, (field, val));
         return this;
     }
 

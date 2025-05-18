@@ -137,35 +137,27 @@ public class Izuna {
             _records.Remove(hash);
     }
 
-    public Izuna UpdatePk(object key, Field field, object data)
+    public Izuna UpdatePk(object key, params (Field f, object v)[] u)
+        => UpdatePk(u.ToDictionary());
+
+    public Izuna UpdatePk(object key, Dictionary<Field, object> v)
     {
         if (!_records.TryGetValue(key.GetHashCode(), out var r))
             return this;
-        r.Set(field, data);
-        _records[key.GetHashCode()] = r;
-        return this;
-    }
 
-    public Izuna UpdatePkMult(object key, Dictionary<Field, object> v)
-    {
-        // Praying that the compiler automatically inlines these things.
-        foreach (var (field, value) in v)
-            UpdatePk(key, field, value);
-        return this;
-    }
-
-    public int Update(IEnumerable<Record> rs, Field field, object data)
-    {
-        int count = 0;
-        foreach (var r in rs) {
-            int hash = RecordHash(r);
-            _records[hash].Set(field, data);
-            count++;
+        foreach (var (field, value) in v) {
+            r.Set(field, value);
+            _records[key.GetHashCode()] = r;
         }
-        return count;
+        return this;
     }
 
-    public int UpdateMult(
+    public int Update(
+        IEnumerable<Record> rs,
+        params (Field f, object v)[] u)
+        => Update(rs, u.ToDictionary());
+
+    public int Update(
         IEnumerable<Record> rs,
         Dictionary<Field, object> v)
     {
