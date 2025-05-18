@@ -63,13 +63,7 @@ public class Izuna {
 
     public Izuna AddRecord(Record r)
     {
-        int hash = r.GetHashCode();
-        if (_pk != null) {
-            var key = r.TryGet(FindField((int)_pk));
-            if (key == null || _IsDefaultVal(key))
-                throw new ArgumentNullException();
-            hash = key.GetHashCode();
-        }
+        int hash = RecordHash(r);
 
         _records[hash] = r;
         return this;
@@ -94,6 +88,28 @@ public class Izuna {
         if (_records.TryGetValue(hash, out var record))
             return record;
         throw new ArgumentOutOfRangeException();
+    }
+
+    public object GetPkVal(Record r)
+    {
+        if (_pk == null)
+            throw new ArgumentNullException();
+        return r.Get(FindField((int)_pk));
+    }
+
+    public object? TryGetPkVal(Record r)
+    {
+        if (_pk == null)
+            return null;
+        return r.TryGet(FindField((int)_pk));
+    }
+
+    public int RecordHash(Record r)
+    {
+        int hash = r.GetHashCode();
+        if (_pk != null)
+            hash = GetPkVal(r).GetHashCode();
+        return hash;
     }
 
     public int Delete(FilterOpt cond)
