@@ -11,8 +11,8 @@ public class FieldDTO {
 };
 
 public class IzunaDTO {
-    public Dictionary<int, Field> fields {get; set;} = new();
-    public Dictionary<int, Record> records {get; set;} = new();
+    public Dictionary<int, FieldDTO> fields {get; set;} = new();
+    public Dictionary<int, RecordDTO> records {get; set;} = new();
     public int? pk {get; set;} = null;
 };
 

@@ -4,16 +4,28 @@ public class Izuna {
     {
         return new IO.IzunaDTO {
             pk = _pk,
-            fields = _fields,
-            records = _records
+            fields = _fields.ToDictionary(
+                r => r.Key,
+                r => r.Value.ToDto()
+            ),
+            records = _records.ToDictionary(
+                r => r.Key,
+                r => r.Value.ToDto()
+            )
         };
     }
 
     public static Izuna FromDto(IO.IzunaDTO dto)
     {
         var izn = new Izuna();
-        izn._records = dto.records;
-        izn._fields = dto.fields;
+        izn._records = dto.records.ToDictionary(
+            r => r.Key,
+            r => Record.FromDto(r.Value)
+        );
+        izn._fields = dto.fields.ToDictionary(
+            r => r.Key,
+            r => Field.FromDto(r.Value)
+        );
         izn._pk = dto.pk;
         return izn;
     }
