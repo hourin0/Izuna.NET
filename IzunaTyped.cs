@@ -4,8 +4,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Hourin.Izuna;
 public class IzunaTyped<T> where T : new() {
-    public delegate bool FilterOpt(T t);
-
     public IzunaTyped()
     {
         _table = new();
@@ -126,9 +124,6 @@ public class IzunaTyped<T> where T : new() {
         return count;
     }
 
-    public int Delete(FilterOpt cond)
-        => _table.Delete(r => cond(ConvertFrom(r)));
-
     public void DeleteByPk(object value)
         => _table.DeleteByPk(value);
 
@@ -168,15 +163,8 @@ public class IzunaTyped<T> where T : new() {
         => _table.Records()
             .Select(r => ConvertFrom(r));
 
-    public IEnumerable<T> Records(FilterOpt cond)
-        => _table.Records(r => cond(ConvertFrom(r)))
-            .Select(r => ConvertFrom(r));
-
     public IEnumerable<Record> RecordsRaw()
         => _table.Records();
-
-    public IEnumerable<Record> RecordsRaw(FilterOpt cond)
-        => _table.Records(r => cond(ConvertFrom(r)));
 
     private Izuna _table;
 }

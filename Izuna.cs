@@ -1,7 +1,5 @@
 namespace Hourin.Izuna;
 public class Izuna {
-    public delegate bool FilterOpt(Record r);
-
     public Field AddField(Field f, bool is_primary=false)
     {
         int hash = f.GetHashCode();
@@ -129,14 +127,6 @@ public class Izuna {
         return _records.Remove(hash);
     }
 
-    public int Delete(FilterOpt cond)
-    {
-        var list = _records.Where(r => cond(r.Value)).ToList();
-        foreach (var item in list)
-            _records.Remove(item.Key);
-        return list.Count;
-    }
-
     public void DeleteByPk(object value)
     {
         if (_pk == null)
@@ -164,32 +154,30 @@ public class Izuna {
         return this;
     }
 
-    public int Update(FilterOpt cond, Field field, object data)
+    public int Update(IEnumerable<Record> rs, Field field, object data)
     {
         int count = 0;
-        foreach (var (key, r) in _records) {
-            if (!cond(r))
-                continue;
-            UpdatePk(key, field, data);
+        foreach (var r in rs) {
+            int hash = RecordHash(r);
+            _records[hash].Set(field, data);
             count++;
         }
         return count;
     }
 
-    public int UpdateMult(FilterOpt cond, Dictionary<Field, object> v)
+    public int UpdateMult(
+        IEnumerable<Record> rs,
+        Dictionary<Field, object> v)
     {
         int count = 0;
-        foreach (var (key, r) in _records) {
-            if (!cond(r))
-                continue;
-            UpdatePkMult(key, v);
+        foreach (var r in rs) {
+            int hash = RecordHash(r);
+            foreach (var (field, val) in v)
+                _records[hash].Set(field, val);
             count++;
         }
         return count;
     }
-
-    public IEnumerable<Record> Records(FilterOpt cond)
-        => _records.Values.Where(r => cond(r));
 
     public IEnumerable<Record> Records() => _records.Values;
 
