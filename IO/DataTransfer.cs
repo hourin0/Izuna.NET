@@ -10,3 +10,9 @@ public class FieldDTO {
     required public FieldType type {get; set;}
 };
 
+public class IzunaDTO {
+    public Dictionary<int, Field> fields {get; set;} = new();
+    public Dictionary<int, Record> records {get; set;} = new();
+    public int? pk {get; set;} = null;
+};
+

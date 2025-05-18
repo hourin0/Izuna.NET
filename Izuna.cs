@@ -1,5 +1,23 @@
 namespace Hourin.Izuna;
 public class Izuna {
+    public IO.IzunaDTO ToDto()
+    {
+        return new IO.IzunaDTO {
+            pk = _pk,
+            fields = _fields,
+            records = _records
+        };
+    }
+
+    public static Izuna FromDto(IO.IzunaDTO dto)
+    {
+        var izn = new Izuna();
+        izn._records = dto.records;
+        izn._fields = dto.fields;
+        izn._pk = dto.pk;
+        return izn;
+    }
+
     public Field AddField(Field f, bool is_primary=false)
     {
         int hash = f.GetHashCode();
