@@ -106,6 +106,29 @@ public class IzunaTyped<T> where T : new() {
         return (r != null)?ConvertFrom(r):default;
     }
 
+    public Field _FieldFromExpr(Expression<Func<T, object>> e)
+    {
+        return _table.FindField(_PropInfo(e).Name);
+    }
+
+    public IzunaTyped<T> UpdatePk(
+        object key,
+        Expression<Func<T, object>> prop, object val)
+    {
+        var field = _FieldFromExpr(prop);
+        _table.UpdatePk(key, field, val);
+        return this;
+    }
+
+    public IzunaTyped<T> UpdatePkMult(
+        object key,
+        Dictionary<Expression<Func<T, object>>, object> v)
+    {
+        foreach (var (field, value) in v)
+            UpdatePk(key, field, value);
+        return this;
+    }
+
     public IEnumerable<T> Select()
         => _table.Select()
             .Select(r => ConvertFrom(r));
