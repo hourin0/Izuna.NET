@@ -114,6 +114,21 @@ public class Izuna {
             _records.Remove(hash);
     }
 
+    public Izuna UpdatePk(object key, Field field, object data)
+    {
+        if (!_records.TryGetValue(key.GetHashCode(), out var r))
+            return this;
+        r.Set(field, data);
+        _records[key.GetHashCode()] = r;
+        return this;
+    }
+
+    public int Update(FilterOpt cond, Field field, object data)
+    {
+        int count = 0;
+        return count;
+    }
+
     public IEnumerable<Record> Select(FilterOpt cond)
         => _records.Values.Where(r => cond(r));
 
