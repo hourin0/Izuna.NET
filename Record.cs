@@ -4,7 +4,6 @@ public class Record {
     {
         return new IO.RecordDTO {
             data = _data,
-            pk = _pk
         };
     }
 
@@ -12,7 +11,6 @@ public class Record {
     {
         var r = new Record();
         r._data = dto.data;
-        r._pk = dto.pk;
         return r;
     }
 
@@ -45,14 +43,6 @@ public class Record {
         ?(T)value
         :default;
 
-    public override int GetHashCode()
-    {
-        return (_pk == null)
-            ?_data.GetHashCode()
-            :_data[(int)_pk].GetHashCode();
-    }
-
     private Dictionary<int, object> _data = new();
-    private int? _pk = null;
 };
 
