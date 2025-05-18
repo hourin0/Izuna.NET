@@ -109,7 +109,7 @@ public class IzunaTyped<T> where T : new() {
         return (r != null)?ConvertFrom(r):default;
     }
 
-    public Field _FieldFromExpr(Expression<Func<T, object>> e)
+    private Field _FieldFromExpr(Expression<Func<T, object>> e)
     {
         return _table.FindField(_PropInfo(e).Name);
     }
