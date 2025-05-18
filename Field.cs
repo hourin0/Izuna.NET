@@ -7,13 +7,14 @@ public class Field {
     {
         return new IO.FieldDTO {
             name = name,
-            type = type
+            type = type.ToString()
         };
     }
 
     public static Field FromDto(IO.FieldDTO dto)
     {
-        return new Field(dto.name, dto.type);
+        Console.WriteLine(dto.type);
+        return new Field(dto.name, FieldType.FromString(dto.type));
     }
 
     public Field(string name, DataType type)

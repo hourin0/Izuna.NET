@@ -46,6 +46,19 @@ public class FieldType {
         return new FieldType(d);
     }
 
+    public static FieldType FromString(string s)
+        => s switch {
+            "Char" => new FieldType(DataType.Char),
+            "ShortInt" => new FieldType(DataType.ShortInt),
+            "Int" => new FieldType(DataType.Int),
+            "Bool" => new FieldType(DataType.Bool),
+            "String" => new FieldType(DataType.String),
+
+            _ => throw new ArgumentException()
+        };
+
+    public override string ToString() => _kind.ToString();
+
     private DataType _kind;
 };
 

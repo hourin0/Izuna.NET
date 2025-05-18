@@ -6,7 +6,7 @@ public class RecordDTO {
 
 public class FieldDTO {
     required public string name {get; set;}
-    required public FieldType type {get; set;}
+    required public string type {get; set;}
 };
 
 public class IzunaDTO {
