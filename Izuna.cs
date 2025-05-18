@@ -164,8 +164,12 @@ public class Izuna {
         int count = 0;
         foreach (var r in rs) {
             int hash = RecordHash(r);
+            if (!_records.ContainsKey(hash))
+                continue;
+
             foreach (var (field, val) in v)
                 _records[hash].Set(field, val);
+
             count++;
         }
         return count;

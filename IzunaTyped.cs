@@ -170,14 +170,12 @@ public class IzunaTyped<T> where T : new() {
         var rrs = _table._RawRecords();
 
         foreach (var r in rs) {
-            var raw = ToRaw(r);
-            var key = _table.RecordHash(raw);
-            if (!rrs.ContainsKey(key))
+            var hash = _table.RecordHash(ToRaw(r));
+            if (!rrs.ContainsKey(hash))
                 continue;
 
             foreach (var (sel, val) in v)
-                raw.Set(_FieldFromExpr(sel), val);
-            rrs[key] = raw;
+                rrs[hash].Set(_FieldFromExpr(sel), val);
 
             count++;
         }
