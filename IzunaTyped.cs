@@ -137,6 +137,12 @@ public class IzunaTyped<T> where T : new() {
         => _table.Records(r => cond(ConvertFrom(r)))
             .Select(r => ConvertFrom(r));
 
+    public IEnumerable<Record> RecordsRaw()
+        => _table.Records();
+
+    public IEnumerable<Record> RecordsRaw(FilterOpt cond)
+        => _table.Records(r => cond(ConvertFrom(r)));
+
     private Izuna _table;
 }
 
