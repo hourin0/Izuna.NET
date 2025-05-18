@@ -1,5 +1,21 @@
 namespace Hourin.Izuna;
 public class Record {
+    public IO.RecordDTO ToDto()
+    {
+        return new IO.RecordDTO {
+            data = _data,
+            pk = _pk
+        };
+    }
+
+    public static Record FromDto(IO.RecordDTO dto)
+    {
+        var r = new Record();
+        r._data = dto.data;
+        r._pk = dto.pk;
+        return r;
+    }
+
     public Record Set(Field field, object data)
     {
         if (!field.CompatibleWith(data))

@@ -210,6 +210,8 @@ public class IzunaTyped<T> where T : new() {
         => _table.Records()
             .Select(r => ConvertFrom(r));
 
+    public Izuna ToRaw() => _table;
+
     private Izuna _table;
 };
 
