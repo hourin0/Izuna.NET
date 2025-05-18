@@ -91,6 +91,25 @@ public class IzunaTyped<T> where T : new() {
         return obj;
     }
 
+    public Record ToRaw(T obj)
+    {
+        Record r = new Record();
+        var props = typeof(T).GetProperties();
+
+        foreach (var prop in props) {
+            if (!prop.CanWrite)
+                continue;
+
+            Field field = _table.FindField(prop.Name);
+
+            object? val = prop.GetValue(obj);
+            if (val != null)
+                r.Set(field, val);
+        }
+
+        return r;
+    }
+
     public int Delete(IEnumerable<Record> rs)
         => _table.Delete(rs);
 
