@@ -123,6 +123,14 @@ public class Izuna {
         return this;
     }
 
+    public Izuna UpdatePkMult(object key, Dictionary<Field, object> v)
+    {
+        // Praying that the compiler automatically inlines these things.
+        foreach (var (field, value) in v)
+            UpdatePk(key, field, value);
+        return this;
+    }
+
     public int Update(FilterOpt cond, Field field, object data)
     {
         int count = 0;
@@ -130,6 +138,18 @@ public class Izuna {
             if (!cond(r))
                 continue;
             UpdatePk(key, field, data);
+            count++;
+        }
+        return count;
+    }
+
+    public int UpdateMult(FilterOpt cond, Dictionary<Field, object> v)
+    {
+        int count = 0;
+        foreach (var (key, r) in _records) {
+            if (!cond(r))
+                continue;
+            UpdatePkMult(key, v);
             count++;
         }
         return count;
