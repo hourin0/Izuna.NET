@@ -14,7 +14,7 @@ public class IzunaTyped<T> where T : new() {
             var type = FieldType.FromType(prop.PropertyType);
 
             if (prop.GetCustomAttribute<KeyAttribute>() != null)
-                _table.PrimaryKey(name);
+                _table.PrimaryKey(name.GetHashCode());
 
             _table.AddField(new Field(name, type));
         }
@@ -38,7 +38,7 @@ public class IzunaTyped<T> where T : new() {
     public IzunaTyped<T> PrimaryKey(Expression<Func<T, object>> e)
     {
         var name = _PropInfo(e).Name;
-        _table.PrimaryKey(name);
+        _table.PrimaryKey(name.GetHashCode());
         return this;
     }
 
@@ -107,9 +107,6 @@ public class IzunaTyped<T> where T : new() {
 
         return r;
     }
-
-    public int Delete(IEnumerable<Record> rs)
-        => _table.Delete(rs);
 
     public int Delete(IEnumerable<T> rs)
     {
@@ -212,9 +209,6 @@ public class IzunaTyped<T> where T : new() {
     public IEnumerable<T> Records()
         => _table.Records()
             .Select(r => ConvertFrom(r));
-
-    public IEnumerable<Record> RecordsRaw()
-        => _table.Records();
 
     private Izuna _table;
 };

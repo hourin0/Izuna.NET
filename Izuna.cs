@@ -14,25 +14,11 @@ public class Izuna {
         return f;
     }
 
-    public void PrimaryKey(string name)
-    {
-        if (_pk != null)
-            throw new ArgumentException();
-        _pk = name.GetHashCode();
-    }
-
     public void PrimaryKey(int hash)
     {
         if (_pk != null)
             throw new ArgumentException();
         _pk = hash;
-    }
-
-    public void PrimaryKey(Field f)
-    {
-        if (_pk != null)
-            throw new ArgumentException();
-        _pk = f.GetHashCode();
     }
 
     public Field FindField(string name)
