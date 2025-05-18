@@ -5,3 +5,8 @@ public class RecordDTO {
     public int? pk {get; set;} = new();
 };
 
+public class FieldDTO {
+    required public string name {get; set;}
+    required public FieldType type {get; set;}
+};
+

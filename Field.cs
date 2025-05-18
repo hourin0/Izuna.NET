@@ -3,6 +3,19 @@ public class Field {
     public string name {get; private set;}
     public FieldType type {get; private set;}
 
+    public IO.FieldDTO ToDto()
+    {
+        return new IO.FieldDTO {
+            name = name,
+            type = type
+        };
+    }
+
+    public static Field FromDto(IO.FieldDTO dto)
+    {
+        return new Field(dto.name, dto.type);
+    }
+
     public Field(string name, DataType type)
     {
         this.name = name;
