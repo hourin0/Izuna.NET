@@ -112,6 +112,17 @@ public class Izuna {
         return hash;
     }
 
+    public int Delete(IEnumerable<Record> rs)
+    {
+        int count = 0;
+        foreach (var r in rs) {
+            var hash = RecordHash(r);
+            _records.Remove(hash);
+            count++;
+        }
+        return count;
+    }
+
     public int Delete(FilterOpt cond)
     {
         var list = _records.Where(r => cond(r.Value)).ToList();

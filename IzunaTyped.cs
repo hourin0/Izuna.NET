@@ -91,6 +91,9 @@ public class IzunaTyped<T> where T : new() {
         return obj;
     }
 
+    public int Delete(IEnumerable<Record> rs)
+        => _table.Delete(rs);
+
     public int Delete(FilterOpt cond)
         => _table.Delete(r => cond(ConvertFrom(r)));
 
